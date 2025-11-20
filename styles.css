@@ -1,0 +1,358 @@
+body {
+    position: relative;
+}
+
+/* --- Estructura principal de cada sección --- */
+.fullscreen-section {
+    height: 100vh; 
+    width: 100%;
+    position: relative;
+    overflow: hidden; 
+}
+
+.content-center {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Fondos de Imagen (Secciones 1, 3, 4, 5) --- */
+.section-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* --- URLs de las imágenes de fondo --- */
+#section-1 {
+    background-image: url('img/espacio-1.png');
+}
+#section-3 {
+    background-image: url('img/espacio-3.png');
+}
+#section-4 {
+    background-image: url('img/espacio-4.png');
+}
+#section-5 {
+    background-image: url('img/espacio-5.png');
+}
+
+/* --- Fondo de Video (Sección 2) --- */
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.1); 
+    z-index: 1;
+}
+
+/* --- Barra de Navegación --- */
+.navbar-custom {
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10; 
+}
+
+/* ======================================= */
+/* --- ESTILOS ESPECÍFICOS PARA SECCIÓN 1 --- */
+/* ======================================= */
+
+.section-1-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding-top: 100px;
+    padding-bottom: 50px;
+}
+
+/* Contenedor del texto animado */
+.text-images-container {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+    position: relative; 
+}
+
+.animated-text-image {
+    height: auto;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out; 
+    position: absolute; 
+    left: 70%;
+    transform: translateX(-50%);
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+.fade-in {
+    opacity: 1;
+}
+
+/* Contenedor de la nave */
+.nave-container {
+    position: absolute; 
+    bottom: 10vh; 
+    transform: translateX(-50%); 
+    width: 100%; 
+    max-width: 600px; 
+    z-index: 3;
+    left: 70%; 
+}
+
+.nave-image {
+    width: 100%;
+    height: auto;
+    display: block; 
+    object-fit: contain; 
+}
+
+/* =============================== */
+/*        SECCIÓN 3 - EXPLORA      */
+/* =============================== */
+
+/* Contenedor principal de la sección 3 */
+#section-3 .content-center {
+    display: block;                 
+    text-align: center;
+    padding-top: 120px;             
+}
+
+.section-3-content {
+    position: relative;
+    z-index: 3;
+}
+
+.explora-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 80px; 
+}
+
+.explora-title h2 {
+    color: white;
+    font-size: 3rem;
+    letter-spacing: 5px;
+    margin: 0 20px;
+}
+
+.explora-title .line {
+    flex: 1;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.cards-container {
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.cards-container .col-md-4 {
+    display: flex;
+    justify-content: center;
+}
+
+.explora-card {
+    width: 280px;
+    height: 380px;
+    background-image: var(--img);
+    background-size: cover;
+    background-position: center;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease-in-out;
+    filter: brightness(0.25);
+}
+
+.explora-card::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+}
+
+.card-number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 6rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.7);
+    transition: opacity 0.4s ease;
+}
+
+.explora-card:hover {
+    filter: brightness(1);
+    transform: translateY(-8px);
+}
+
+.explora-card:hover .card-number {
+    opacity: 0;
+}
+/* =============================== */
+/*        SECCIÓN 4 CUSTOM         */
+/* =============================== */
+
+.section-4-wrapper {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    width: 90%;
+    height: 80%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* --- LADO IZQUIERDO --- */
+.section-4-left {
+    width: 50%;
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* --- LADO DERECHO --- */
+.section-4-right {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Video FULLSIZE */
+.hover-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .4s ease-in-out;
+    z-index: 2;
+}
+
+/* En hover -> aparece el video */
+.section-4-right:hover .hover-video {
+    opacity: 1;
+}
+
+/* --- Responsive --- */
+@media (max-width: 860px) {
+
+    .section-4-wrapper {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .section-4-left,
+    .section-4-right {
+        width: 100%;
+        height: 50vh;
+    }
+
+    .section-4-right {
+        height: 40vh;
+    }
+}
+
+/* =============================== */
+/*        SECCIÓN 5 CUSTOM         */
+/* =============================== */
+
+.section-5-wrapper {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.s5-title {
+    font-size: 3.5rem;
+    letter-spacing: 8px;
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+/* Contenedor de íconos */
+.s5-icons {
+    display: flex;
+    gap: 50px;
+}
+
+/* Estilo de cada ícono */
+.s5-icon i {
+    font-size: 4rem;
+    color: rgba(255,255,255,0.8);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Hover */
+.s5-icon i:hover {
+    transform: translateY(-6px) scale(1.1);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .s5-title {
+        font-size: 2.4rem;
+    }
+
+    .s5-icons {
+        gap: 25px;
+    }
+
+    .s5-icon i {
+        font-size: 3rem;
+    }
+}
+
